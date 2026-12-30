@@ -86,6 +86,17 @@ request.agent(app, { http2: true })
   });
 ```
 
+Pass `queryOptions` to `request` or `request.agent` to set SuperAgent's query
+string options for that client. For example, use indices to preserve nested arrays:
+
+```js
+const api = request(app, { queryOptions: { arrayFormat: 'indices' } });
+
+await api.get('/invoices')
+  .query({ order: [['invoiceNumber', 'ASC']] })
+  .expect(200);
+```
+
 Here's an example with mocha, note how you can pass `done` straight to any of the `.expect()` calls:
 
 ```js

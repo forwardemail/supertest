@@ -1337,6 +1337,33 @@ describe('assert ordering by call order', function () {
   });
 });
 
+describe('queryOptions', function () {
+  const app = express();
+  app.get('/', function (req, res) {
+    res.send(req.query);
+  });
+
+  it('when a client uses indices, preserves nested query arrays', function () {
+    // Arrange
+    const client = request(app, { queryOptions: { arrayFormat: 'indices' } });
+
+    // Act / Assert
+    return client.get('/')
+      .query({ order: [['invoiceNumber', 'ASC']] })
+      .expect(200, { order: [['invoiceNumber', 'ASC']] });
+  });
+
+  it('when an agent uses indices, preserves nested query arrays', function () {
+    // Arrange
+    const agent = request.agent(app, { queryOptions: { arrayFormat: 'indices' } });
+
+    // Act / Assert
+    return agent.get('/')
+      .query({ order: [['invoiceNumber', 'ASC']] })
+      .expect(200, { order: [['invoiceNumber', 'ASC']] });
+  });
+});
+
 describe('request.get(url).query(vals) works as expected', function () {
   it('normal single query string value works', function (done) {
     const app = express();
