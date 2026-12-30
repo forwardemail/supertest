@@ -46,6 +46,11 @@ module.exports = function(app, options = {}) {
       if (options.http2) {
         test.http2();
       }
+
+      if (options.queryOptions) {
+        test.queryOptions(options.queryOptions);
+      }
+
       return test;
     };
   });
